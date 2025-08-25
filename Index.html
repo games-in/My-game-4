@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    video {
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 25px rgba(0,0,0,0.5);
+      width: 90%;
+      max-width: 400px;
+    }
+    button {
+      background: #0077ff;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <h1>📷 Camera Access</h1>
+  <p>نیچے والے بٹن پر کلک کریں اور کیمرا Allow کریں 👇</p>
+  <button onclick="startCamera()">Open Camera</button>
+  <video id="camera" autoplay playsinline></video>
+
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById('camera').srcObject = stream;
+      } catch (error) {
+        alert("Camera access denied or not available.");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
